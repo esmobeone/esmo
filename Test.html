@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HCP Congress Schedule</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --main-dark: #28334A;
+      --main-light: #E9E9E9;
+      --accent: #D52B1E;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 15px;
+      background: var(--main-light);
+      color: var(--main-dark);
+      line-height: 1.4;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: var(--main-dark);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .day {
+      margin-bottom: 20px;
+    }
+
+    .event {
+      padding: 12px;
+      margin: 10px 0;
+      border-left: 5px solid var(--main-dark);
+      background: white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      border-radius: 6px;
+      transition: transform 0.1s ease;
+    }
+
+    .event:active {
+      transform: scale(0.98);
+    }
+
+    /* Highlight for current event */
+    .now {
+      border-left-color: var(--accent);
+      background: rgba(213, 43, 30, 0.08);
+      box-shadow: 0 4px 10px rgba(213, 43, 30, 0.3);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 4px 10px rgba(213, 43, 30, 0.3); }
+      50% { box-shadow: 0 4px 18px rgba(213, 43, 30, 0.5); }
+      100% { box-shadow: 0 4px 10px rgba(213, 43, 30, 0.3); }
+    }
+
+    .time {
+      font-weight: bold;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .topic {
+      font-size: 0.95rem;
+    }
+
+    .speaker {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        padding: 30px;
+      }
+      .event {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🩺 HCP Congress Schedule</h1>
+
+  <div class="day" id="day1">
+    <h2>📅 Day 1 – Aug 14</h2>
+    <div class="event" data-date="2025-08-14" data-start="09:00" data-end="09:30">
+      <div class="time">09:00 - 09:30</div>
+      <div class="topic">Welcome Keynote</div>
+      <div class="speaker">Dr. Jane Smith</div>
+    </div>
+    <div class="event" data-date="2025-08-14" data-start="10:00" data-end="10:45">
+      <div class="time">10:00 - 10:45</div>
+      <div class="topic">Advances in Cardiology</div>
+      <div class="speaker">Dr. Alex Liu</div>
+    </div>
+  </div>
+
+  <div class="day" id="day2">
+    <h2>📅 Day 2 – Aug 15</h2>
+    <div class="event" data-date="2025-08-15" data-start="09:00" data-end="09:30">
+      <div class="time">09:00 - 09:30</div>
+      <div class="topic">Digital Health Integration</div>
+      <div class="speaker">Dr. Priya Patel</div>
+    </div>
+    <div class="event" data-date="2025-08-15" data-start="10:30" data-end="11:00">
+      <div class="time">10:30 - 11:00</div>
+      <div class="topic">Pharma Innovation</div>
+      <div class="speaker">Dr. Omar Khan</div>
+    </div>
+  </div>
+
+  <div class="day" id="day3">
+    <h2>📅 Day 3 – Aug 16</h2>
+    <div class="event" data-date="2025-08-16" data-start="08:30" data-end="09:00">
+      <div class="time">08:30 - 09:00</div>
+      <div class="topic">AI in Diagnostics</div>
+      <div class="speaker">Dr. Elena Gomez</div>
+    </div>
+    <div class="event" data-date="2025-08-16" data-start="09:30" data-end="10:00">
+      <div class="time">09:30 - 10:00</div>
+      <div class="topic">Closing Panel</div>
+      <div class="speaker">Panel Discussion</div>
+    </div>
+  </div>
+
+  <script>
+    // Get current Germany time
+    function getGermanyNow() {
+      return new Date(
+        new Date().toLocaleString("en-US", { timeZone: "Europe/Berlin" })
+      );
+    }
+
+    function updateEvents() {
+      const now = getGermanyNow();
+
+      document.querySelectorAll('.event').forEach(event => {
+        const dateStr = event.dataset.date; // YYYY-MM-DD
+        const start = new Date(`${dateStr}T${event.dataset.start}:00+02:00`);
+        const end = new Date(`${dateStr}T${event.dataset.end}:00+02:00`);
+
+        // Remove if event has finished
+        if (now > end) {
+          event.remove();
+          return;
+        }
+
+        // Highlight if currently ongoing
+        if (now >= start && now <= end) {
+          event.classList.add('now');
+        }
+      });
+
+      // Remove empty days
+      document.querySelectorAll('.day').forEach(day => {
+        if (!day.querySelector('.event')) {
+          day.remove();
+        }
+      });
+    }
+
+    updateEvents();
+    setInterval(updateEvents, 60000); // Check every minute
+  </script>
+
+</body>
+</html>
+
